@@ -9,7 +9,7 @@ export default function Brand({ light = false }) {
     >
       <img
         className="brand-logo"
-        src="/vande-digital-logo-wide.jpeg"
+        src="/vande-digital-logo-transparent.png"
         alt=""
         width="124"
         height="100"

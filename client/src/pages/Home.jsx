@@ -1,8 +1,6 @@
-import { useMemo, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, ChevronRight, Clapperboard, Compass, Laptop, MessageCircleMore, NotebookPen, UsersRound, Wrench } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, ChevronRight, Clapperboard, Compass, Laptop, MessageCircleMore, MoveUpRight, NotebookPen, UsersRound, Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import './HomeHero.css'
 import Accordion from '../components/Accordion.jsx'
 import CourseCard from '../components/CourseCard.jsx'
 import LeadForm from '../components/LeadForm.jsx'
@@ -11,8 +9,6 @@ import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import useCourses from '../hooks/useCourses.js'
 import { academyMedia, faqs, studentWork } from '../data/siteData.js'
-
-const MotionLink = motion.create(Link)
 
 const features = [
   { icon: Wrench, title: 'Hands-on practice', copy: 'Build confidence by working through real creative and marketing tasks.' },
@@ -53,85 +49,42 @@ const certificationPhotos = [
 export default function Home() {
   const { courses } = useCourses()
   const [filter, setFilter] = useState('All programs')
-  const heroRef = useRef(null)
-  const prefersReducedMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const visualScale = useTransform(scrollYProgress, [0, 1], [1, 1.055])
-  const headlineY = useTransform(scrollYProgress, [0, 0.82], [0, -38])
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0])
   const visibleCourses = useMemo(() => filter === 'All programs' ? courses : courses.filter((course) => course.category === filter), [courses, filter])
 
   return <>
     <PageMeta
       title="Practical Digital Skill Training in Jodhpur"
       description="Learn digital skills through real projects, thoughtful mentor feedback, and hands-on practice at Vande Digital Academy in Jodhpur."
-      image="/home-hero-students.jpg"
-      imageAlt="Vande Digital Academy students and mentors together in the Jodhpur classroom"
+      image="/homepage.png"
+      imageAlt="Students attending a practical learning session at Vande Digital Academy"
     />
-    <section className="hero-section home-hero" ref={heroRef}>
-      <div className="home-hero-glow" aria-hidden="true" />
+    <section className="hero-section home-hero">
       <div className="container home-hero-frame">
-        <div className="home-hero-copy">
-          <motion.div
-            className="home-hero-heading"
-            style={prefersReducedMotion ? undefined : { y: headlineY, opacity: headlineOpacity }}
-          >
-            <motion.span
-              className="eyebrow eyebrow-line"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.68, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
-            ><span /> Build skills for the work that is changing</motion.span>
-            <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.76, delay: prefersReducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-            >Learn skills.<em>Build your future.</em></motion.h1>
-          </motion.div>
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.68, delay: prefersReducedMotion ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] }}
-          >Get industry-led training, live mentorship and portfolio support at Vande Digital Academy in Jodhpur.</motion.p>
-          <motion.div
-            className="hero-actions"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.68, delay: prefersReducedMotion ? 0 : 0.47, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <MotionLink to="/courses" className="button button-gold home-hero-primary" whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}>Explore courses <ArrowRight size={17} /></MotionLink>
-            <MotionLink to="/workshop" className="button button-light-outline home-hero-secondary" whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}>Join free workshop <ArrowUpRight size={16} /></MotionLink>
-          </motion.div>
-          <motion.p
-            className="home-hero-reassurance"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.64, delay: prefersReducedMotion ? 0 : 0.58, ease: [0.22, 1, 0.36, 1] }}
-          ><BadgeCheck size={15} /> Free career counselling <span /> No hidden charges</motion.p>
-        </div>
-
-        <motion.figure
-          className="home-hero-photo"
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 1.05, delay: prefersReducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-          style={prefersReducedMotion ? undefined : { scale: visualScale }}
-        >
-          <motion.img
-            src="/home-hero-students.jpg"
-            alt="Students and mentors of Vande Digital Academy gathered in the Jodhpur classroom"
+        <div className="home-hero-photo">
+          <img
+            src="/homepage.png"
+            alt="Students attending a practical learning session at Vande Digital Academy"
             fetchpriority="high"
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 1.05, delay: prefersReducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
           />
-          <figcaption className="home-hero-photo-caption">Real learners. Real progress.</figcaption>
-        </motion.figure>
-
-        <div className="home-hero-stats" aria-label="Academy highlights">
-          <div><strong>6+</strong><span>Career-ready programs</span></div>
-          <div><strong>20+</strong><span>Real project briefs</span></div>
-          <div><strong>100%</strong><span>Practical learning</span></div>
+          <span className="home-hero-photo-caption">Real learners. Real progress.</span>
+          <span className="home-hero-accent" aria-hidden="true" />
+        </div>
+        <div className="home-hero-panel">
+          <div className="home-hero-copy">
+            <span className="eyebrow eyebrow-line"><span /> Build skills for the work that is changing</span>
+            <h1>Learn skills.<em>Build your future.</em></h1>
+            <p>Get industry-led training, live mentorship and portfolio support at Vande Digital Academy in Jodhpur.</p>
+            <div className="hero-actions">
+              <Link to="/courses" className="button button-gold">Explore courses <ArrowRight size={17} /></Link>
+              <Link to="/workshop" className="button button-light-outline">Join free workshop <ArrowUpRight size={16} /></Link>
+            </div>
+            <p className="home-hero-reassurance"><BadgeCheck size={15} /> Free career counselling <span /> No hidden charges</p>
+            <div className="home-hero-stats" aria-label="Academy highlights">
+              <div><strong>6+</strong><span>Career-ready programs</span></div>
+              <div><strong>20+</strong><span>Real project briefs</span></div>
+              <div><strong>100%</strong><span>Practical learning</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
