@@ -8561,3 +8561,78 @@ h2 em {
     height: calc(100dvh - 98px);
   }
 }
+
+@media (max-width: 1000px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  .topline {
+    position: fixed;
+    z-index: 1300;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .site-header {
+    position: fixed;
+    z-index: 1200;
+    top: 34px;
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  main {
+    padding-top: 116px;
+  }
+
+  .mobile-nav {
+    position: absolute;
+    z-index: 1100;
+    top: 100%;
+    right: 0;
+    bottom: auto;
+    left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    top: 32px;
+  }
+
+  main {
+    padding-top: 102px;
+  }
+
+  .mobile-nav {
+    top: 100%;
+    height: calc(100dvh - 102px);
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    top: 31px;
+  }
+
+  main {
+    padding-top: 98px;
+  }
+
+  .mobile-nav {
+    top: 100%;
+    height: calc(100dvh - 98px);
+  }
+}
