@@ -3266,8 +3266,12 @@ summary:focus-visible {
 .blog-card,
 .student-project-image,
 .work-card-image {
-  transition: transform 0.22s ease, box-shadow 0.22s ease, color 0.22s ease,
-    background 0.22s ease, border-color 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease;
 }
 .button {
   min-height: 48px;
@@ -3429,7 +3433,10 @@ h2 em,
   color: var(--gold-dark);
 }
 .mobile-menu-toggle {
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 .mobile-menu-toggle:hover {
   background: var(--gold-soft);
@@ -3714,6 +3721,7 @@ h2 em,
   }
   .mobile-nav {
     top: 98px;
+    max-height: calc(100svh - 98px);
     padding: 12px 20px 30px;
   }
   .hero-section {
@@ -4864,7 +4872,11 @@ h2 em,
 .certification-section {
   overflow: hidden;
   background:
-    radial-gradient(circle at 82% 18%, rgba(255, 204, 0, 0.09), transparent 22rem),
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(255, 204, 0, 0.09),
+      transparent 22rem
+    ),
     #fff;
 }
 .certification-grid {
@@ -4932,7 +4944,9 @@ h2 em,
   background: #fff;
   border: 1px solid rgba(24, 49, 57, 0.07);
   box-shadow: 0 18px 34px rgba(24, 49, 57, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 .certification-photo-1 {
   transform: rotate(-5deg);
@@ -5792,7 +5806,12 @@ h2 em,
 
 /* Academy visual system */
 :root {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    "DM Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   color: #1d1d1f;
   background: #fff;
   font-synthesis: none;
@@ -6419,7 +6438,11 @@ h2 em {
 .page-hero {
   padding-block: clamp(72px, 9vw, 116px) 56px;
   background:
-    radial-gradient(ellipse at 86% 20%, rgba(255, 204, 0, 0.12), transparent 25rem),
+    radial-gradient(
+      ellipse at 86% 20%,
+      rgba(255, 204, 0, 0.12),
+      transparent 25rem
+    ),
     #f5f5f7;
 }
 
@@ -6531,7 +6554,12 @@ h2 em {
 
 .detail-image-overlay {
   background:
-    linear-gradient(90deg, rgba(17, 17, 17, 0.97) 0%, rgba(17, 17, 17, 0.82) 52%, rgba(17, 17, 17, 0.22) 100%),
+    linear-gradient(
+      90deg,
+      rgba(17, 17, 17, 0.97) 0%,
+      rgba(17, 17, 17, 0.82) 52%,
+      rgba(17, 17, 17, 0.22) 100%
+    ),
     linear-gradient(0deg, rgba(17, 17, 17, 0.42), transparent 70%);
 }
 
@@ -7157,6 +7185,34 @@ h2 em {
     cursor: pointer;
   }
 
+  .mobile-nav {
+    position: fixed;
+    z-index: 1100;
+    top: 116px;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(390px, 100%);
+    max-height: none;
+    display: block;
+    padding: 18px 22px 32px;
+    background: #fff;
+    border-left: 1px solid var(--line);
+    box-shadow: var(--shadow-elevated);
+    overflow-y: auto;
+    visibility: hidden;
+    transform: translateX(100%);
+    clip-path: none;
+    transition:
+      transform 0.28s ease,
+      visibility 0.28s ease;
+  }
+
+  .mobile-nav.open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
   .home-hero-frame.container {
     display: block;
     width: 100%;
@@ -7317,6 +7373,7 @@ h2 em {
   }
 
   .mobile-nav {
+    top: 102px;
     max-height: calc(100svh - 102px);
     padding-inline: 20px;
   }
@@ -8057,7 +8114,13 @@ h2 em {
 .home-hero-photo::after {
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(17, 17, 17, 0.88) 0%, rgba(17, 17, 17, 0.76) 34%, rgba(17, 17, 17, 0.34) 62%, rgba(17, 17, 17, 0.12) 100%),
+    linear-gradient(
+      90deg,
+      rgba(17, 17, 17, 0.88) 0%,
+      rgba(17, 17, 17, 0.76) 34%,
+      rgba(17, 17, 17, 0.34) 62%,
+      rgba(17, 17, 17, 0.12) 100%
+    ),
     linear-gradient(0deg, rgba(17, 17, 17, 0.48) 0%, transparent 42%);
 }
 
@@ -8161,7 +8224,12 @@ h2 em {
 
   .home-hero-photo::after {
     background:
-      linear-gradient(0deg, rgba(17, 17, 17, 0.98) 0%, rgba(17, 17, 17, 0.88) 48%, rgba(17, 17, 17, 0.34) 100%),
+      linear-gradient(
+        0deg,
+        rgba(17, 17, 17, 0.98) 0%,
+        rgba(17, 17, 17, 0.88) 48%,
+        rgba(17, 17, 17, 0.34) 100%
+      ),
       linear-gradient(90deg, rgba(17, 17, 17, 0.28), transparent);
   }
 
@@ -8309,7 +8377,9 @@ h2 em {
   border-radius: 18px;
   background: #fff;
   box-shadow: var(--shadow-card);
-  transition: box-shadow 220ms ease, transform 220ms ease;
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease;
 }
 
 .student-review-card:hover {
@@ -8383,7 +8453,10 @@ h2 em {
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 50%;
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
 }
 
 .student-review-attribution a:hover {
@@ -8408,5 +8481,32 @@ h2 em {
   .student-review-card {
     min-height: 0;
     padding: 22px;
+  }
+}
+
+@media (max-width: 650px) {
+  .mobile-nav {
+    top: 98px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: calc(100svh - 98px);
+    border-left: 0;
+  }
+
+  .mobile-nav nav {
+    max-width: none;
+  }
+
+  .mobile-nav-link {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-course-links > a {
+    min-height: 46px;
+    align-items: center;
   }
 }
