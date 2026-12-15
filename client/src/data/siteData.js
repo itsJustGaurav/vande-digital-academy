@@ -61,6 +61,26 @@ export const studentWork = [
   { title: 'Cinematic Cut', category: 'Video Editing', image: 'https://academy.vandedigital.com/wp-content/uploads/2026/09/Thumbnai_03.jpg.jpeg', alt: 'Student cinematic edit' },
 ]
 
+export const studentReviews = [
+  {
+    name: 'Himani Singh',
+    photo: 'https://lh3.googleusercontent.com/a-/ALV-UjUL4xE62vPadmU3NXRtLyQceNtRJzbhTSfrZLruk3PXlOxjoPKQzg=w96-h96-p-rp-mo-br100',
+    quote: "Now I am helping my brother in creating content that helps him to sell his handmade crafts and it's actually worth it.",
+  },
+  {
+    name: 'Pratik Jain',
+    photo: 'https://lh3.googleusercontent.com/a/ACg8ocIDjGfTLj0iSLuHlx7dERV_PvByZbqhadEbGy9L-HFrRNJ6Pg=w96-h96-p-rp-mo-br100',
+    quote: 'They provide real business example for better understanding for us',
+  },
+  {
+    name: 'Yuvraj Singh Rathore',
+    photo: 'https://lh3.googleusercontent.com/a-/ALV-UjXronbC4suBIl1Jp1R_u1fci4DUzXrUM_8fLuldGJbSbcnjF0ff=w96-h96-p-rp-mo-ba12-br100',
+    quote: 'The mentors are knowledgeable, supportive, and provide great guidance throughout the learning process.',
+  },
+]
+
+export const studentReviewsUrl = 'https://www.google.com/maps/place/Vande+Digital+Academy/@26.2679413,72.9861411,17z/data=!3m1!4b1!4m6!3m5!1s0x39418f906e8a48f7:0xc11261ec81eb0cb8!8m2!3d26.2679413!4d72.9861411!16s%2Fg%2F11zxg25f55'
+
 export const posts = [
   { title: 'Why Watching Tutorials Won’t Make You a Digital Marketer (And What Actually Works)', date: 'May 23, 2026', author: 'Khushi', excerpt: 'Watching more is not the same as building a useful workflow. Explore the practice habits that turn marketing concepts into work you can show.', href: 'https://academy.vandedigital.com/why-watching-tutorials-is-not-enough-for-digital-marketing/', category: 'Digital Marketing' },
   { title: 'Video Editing for Beginners: How to Start Earning Without Expensive Gear', date: 'May 23, 2026', author: 'Khushi', excerpt: 'A practical look at starting with the tools you have, learning through short projects, and building a repeatable editing workflow.', href: 'https://academy.vandedigital.com/how-to-start-video-editing/', category: 'Video Editing' },

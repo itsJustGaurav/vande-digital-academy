@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, ChevronRight, Clapperboard, Compass, Laptop, MessageCircleMore, MoveUpRight, NotebookPen, UsersRound, Wrench } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, ChevronRight, Clapperboard, Compass, Laptop, MessageCircleMore, MoveUpRight, NotebookPen, Star, UsersRound, Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Accordion from '../components/Accordion.jsx'
 import CourseCard from '../components/CourseCard.jsx'
@@ -8,7 +8,7 @@ import PageMeta from '../components/PageMeta.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import useCourses from '../hooks/useCourses.js'
-import { academyMedia, faqs, studentWork } from '../data/siteData.js'
+import { academyMedia, faqs, studentReviews, studentReviewsUrl, studentWork } from '../data/siteData.js'
 
 const features = [
   { icon: Wrench, title: 'Hands-on practice', copy: 'Build confidence by working through real creative and marketing tasks.' },
@@ -105,6 +105,31 @@ export default function Home() {
     <section className="section method-section"><div className="container"><SectionHeading eyebrow="Our approach" title={<>A practical loop that helps <em>skills stick.</em></>} text="Move from a clear explanation to a finished piece of work, with feedback to guide each step." center /><div className="method-timeline">{steps.map(([number, title, copy], index) => <Reveal className="method-step" delay={index * 0.05} key={number}><span className="method-number">{number}</span><span className="method-pin" /><h3>{title}</h3><p>{copy}</p></Reveal>)}</div><div className="method-note"><span>Learn</span><ChevronRight /><span>Apply</span><ChevronRight /><span>Get feedback</span><ChevronRight /><span>Improve</span><ChevronRight /><b>Repeat</b></div></div></section>
 
     <section className="section work-section"><div className="container"><div className="section-topline"><SectionHeading eyebrow="Student work" title={<>Make something <em>worth showing.</em></>} text="See a few examples from the project showcase published by Vande Digital Academy." /><Link to="/student-work" className="text-link text-link-long">View all student work <ArrowRight size={16} /></Link></div><div className="work-grid">{studentWork.map((item, index) => <Reveal className={`work-card work-card-${index + 1}`} key={item.title} delay={index * 0.07}><Link to="/student-work" className="work-card-image"><img src={item.image} alt={item.alt} loading="lazy" /><span className="work-open"><ArrowUpRight size={18} /></span></Link><div className="work-card-meta"><span>{item.category}</span><h3>{item.title}</h3></div></Reveal>)}</div></div></section>
+
+    <section className="section student-reviews-section" aria-label="Student reviews">
+      <div className="container">
+        <SectionHeading eyebrow="Google reviews" title={<>What learners say <em>about us.</em></>} text="A selection of five-star reviews from Vande Digital Academy's Google profile." center />
+        <div className="student-review-grid">
+          {studentReviews.map(({ name, photo, quote }, index) => (
+            <Reveal className="student-review-card" key={name} delay={index * 0.06}>
+              <div className="student-review-stars" role="img" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }, (_, star) => <Star key={star} size={16} fill="currentColor" aria-hidden="true" />)}
+              </div>
+              <blockquote>{quote}</blockquote>
+              <div className="student-review-attribution">
+                <div>
+                  <img className="student-review-avatar" src={photo} alt="" width="44" height="44" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                  <span className="student-review-author-copy"><cite>{name}</cite><span>Google review</span></span>
+                </div>
+                <a href={studentReviewsUrl} target="_blank" rel="noreferrer" aria-label={`Read ${name}'s review on Google`}>
+                  <ArrowUpRight size={17} />
+                </a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
 
     <section className="section certification-section" aria-labelledby="certification-title">
       <div className="container certification-grid">
