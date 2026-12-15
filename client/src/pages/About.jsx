@@ -1,0 +1,25 @@
+import { ArrowRight, Check, Lightbulb, MessageSquareText, RotateCcw, Target } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import PageMeta from '../components/PageMeta.jsx'
+import Reveal from '../components/Reveal.jsx'
+import SectionHeading from '../components/SectionHeading.jsx'
+import { academyMedia } from '../data/siteData.js'
+
+const beliefs = [
+  { icon: Lightbulb, title: 'Make the idea clear', text: 'Understand what the brief is asking before opening the tool.' },
+  { icon: Target, title: 'Practice with purpose', text: 'Use realistic tasks to connect fundamentals with decisions.' },
+  { icon: MessageSquareText, title: 'Feedback moves work forward', text: 'Get clear review that points to the next useful improvement.' },
+  { icon: RotateCcw, title: 'Revision is part of learning', text: 'Refine the work and learn to handle a process used in real projects.' },
+]
+
+export default function About() {
+  return <>
+    <PageMeta title="About Vande Digital Academy" description="Learn about the practical, execution-focused approach at Vande Digital Academy in Jodhpur." />
+    <section className="page-hero page-hero-about"><div className="container page-hero-inner"><span className="eyebrow">Our philosophy</span><h1>Built around <em>execution.</em></h1><p>A practical learning environment where students build digital skills by doing the work.</p><div className="breadcrumb"><Link to="/">Home</Link><span>/</span><span>About us</span></div></div></section>
+    <section className="section about-story"><div className="container about-story-grid"><div className="about-story-image"><img src={academyMedia.hero} alt="A Vande Digital Academy student working in the editing studio" loading="lazy" /><span className="about-image-caption">From learning a skill to doing real work.</span></div><div className="about-story-copy"><span className="eyebrow">Why Vande exists</span><h2>Move beyond watching.<em> Start creating.</em></h2><p>Many students know the tools but still feel unsure when they receive a real brief. Planning the work, making creative choices, sharing a draft, and responding to feedback takes practice.</p><p>Vande Digital Academy is designed to make room for that practice. Students learn in a studio setting, build projects, and get direct feedback as their skills grow.</p><Link to="/learning-experience" className="text-link">See our learning approach <ArrowRight size={16} /></Link></div></div></section>
+    <section className="section beliefs-section"><div className="container"><SectionHeading eyebrow="What guides us" title={<>The way we teach is shaped by <em>the work itself.</em></>} text="Practical learning grows when concepts and execution stay connected." center /><div className="belief-grid">{beliefs.map(({ icon: Icon, title, text }, index) => <Reveal key={title} className="belief-card" delay={index * 0.05}><span className="belief-icon"><Icon size={21} /></span><span className="belief-number">0{index + 1}</span><h3>{title}</h3><p>{text}</p></Reveal>)}</div></div></section>
+    <section className="about-path-section"><div className="container about-path-grid"><div><span className="eyebrow">Skills that connect</span><h2>One skill can start your path.<em> A skill stack can expand it.</em></h2><p>Start with a core skill such as editing, then build your understanding of content, marketing, paid media, or web workflows over time.</p><Link to="/courses" className="button button-gold">Explore the programs <ArrowRight size={16} /></Link></div><div className="skill-stack">{['Video editing', 'Content & brand understanding', 'Digital marketing strategy', 'Paid media · Meta & Google Ads', 'WordPress funnel development'].map((item, index) => <div className="skill-stack-row" key={item}><span>0{index + 1}</span><b>{item}</b><Check size={15} /></div>)}</div></div></section>
+    <section className="section about-audience"><div className="container audience-grid"><div><span className="eyebrow">Who this is for</span><h2>Curious beginners are <em>welcome here.</em></h2><p>You do not need to know everything before you join. A willingness to practice and ask questions is a good place to start.</p></div><div className="audience-list"><article><span>01</span><div><h3>College students</h3><p>Build practical skills alongside your studies.</p></div></article><article><span>02</span><div><h3>Beginners and freshers</h3><p>Start with the basics and make your first projects.</p></div></article><article><span>03</span><div><h3>Aspiring freelancers</h3><p>Learn workflows for briefs, revisions, and delivery.</p></div></article></div></div></section>
+    <section className="final-cta"><div className="container final-cta-inner"><span className="eyebrow">Come see how it works</span><h2>Learn something. <em>Make something.</em></h2><p>Join an introductory workshop and experience the Vande approach in person.</p><Link to="/workshop" className="button button-gold">Join a free workshop <ArrowRight size={17} /></Link><span className="cta-mark" aria-hidden="true">V</span></div></section>
+  </>
+}

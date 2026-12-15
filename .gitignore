@@ -1,0 +1,7 @@
+node_modules/
+work/npm-cache/
+client/dist/
+server/.env
+.env
+.DS_Store
+npm-debug.log*
